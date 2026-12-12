@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Parques — Tu ciudad al aire libre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <span class="brand-badge">🌿</span>
+                <div>
+                    <h1>Conecta Parques</h1>
+                    <p class="subtitle">Información oficial en vivo de parques, canchas y áreas verdes</p>
+                </div>
+            </div>
+            <div class="live-status" aria-live="polite">
+                <span class="dot"></span> Datos verificados hoy
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Búsqueda guiada por intención y filtros rápidos -->
+        <section class="search-panel" aria-label="Búsqueda y filtros rápidos">
+            <h2>¿Qué te gustaría hacer hoy?</h2>
+            <p class="helper-text">Elige una intención o filtra por disponibilidad inmediata, sin términos complicados.</p>
+
+            <div class="intent-pills" role="group" aria-label="Explorar por intención">
+                <button class="pill active" data-intent="todos">Todos los espacios</button>
+                <button class="pill" data-intent="rapido">⚡ Tengo 1-2 horas libres</button>
+                <button class="pill" data-intent="grupo">👨‍👩‍👧‍👦 Salida en grupo / familia</button>
+                <button class="pill" data-intent="nuevo">✨ Probar algo distinto</button>
+                <button class="pill" data-intent="gratis">🎟️ Entrada libre / gratuito</button>
+            </div>
+
+            <div class="filter-bar">
+                <label class="field-group">
+                    <span>Buscar por actividad o parque</span>
+                    <input type="search" id="searchInput" placeholder="Ej. fútbol, yoga, bici, picnic, parque zonal...">
+                </label>
+                <label class="field-group">
+                    <span>Ordenar por</span>
+                    <select id="sortSelect">
+                        <option value="tiempo">Menor tiempo de traslado</option>
+                        <option value="disponibilidad">Disponibilidad inmediata</option>
+                        <option value="costo">Menor costo primero</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+
+        <!-- Resultados claros y escaneables -->
+        <section aria-label="Espacios y actividades disponibles">
+            <div class="results-header">
+                <h2 id="resultsCount">Mostrando espacios disponibles</h2>
+                <button id="resetFiltersBtn" class="btn-link" hidden>Limpiar filtros</button>
+            </div>
+            <div id="cardsGrid" class="cards-grid"></div>
+        </section>
+    </main>
+
+    <!-- Modal de Reserva en 1 solo paso + Confirmación inequívoca + Compartir vigente -->
+    <div id="modalOverlay" class="modal-overlay" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="closeModalBtn" class="close-btn" aria-label="Cerrar ventana">✕</button>
+
+            <div id="modalFormView">
+                <span id="modalBadge" class="status-tag"></span>
+                <h2 id="modalTitle">Reservar espacio</h2>
+                <p id="modalSummary" class="modal-summary"></p>
+
+                <div class="info-box" id="modalDetails"></div>
+
+                <form id="bookingForm" class="booking-form">
+                    <p class="step-label">Paso único: Solo necesitamos 2 datos para asegurar tu cupo</p>
+                    <label class="field-group">
+                        <span>Tu nombre completo</span>
+                        <input type="text" id="userName" required placeholder="Ej. Camila Torres">
+                    </label>
+                    <div class="two-cols">
+                        <label class="field-group">
+                            <span>Horario de hoy</span>
+                            <select id="timeSlot" required></select>
+                        </label>
+                        <label class="field-group">
+                            <span>Cantidad de personas</span>
+                            <input type="number" id="groupSize" min="1" max="20" value="2" required>
+                        </label>
+                    </div>
+                    <p id="accessWarning" class="warning-banner" hidden></p>
+
+                    <button type="submit" id="submitBookingBtn" class="btn-primary btn-large">
+                        Confirmar reserva ahora
+                    </button>
+                </form>
+            </div>
+
+            <!-- Pantalla de confirmación clara para evitar doble clic -->
+            <div id="modalSuccessView" class="success-view" hidden>
+                <div class="success-icon">✓</div>
+                <h2>¡Reserva confirmada!</h2>
+                <p class="ticket-code">Código de ingreso: <strong id="ticketCode">CP-0000</strong></p>
+                <div id="confirmationSummary" class="confirmation-box"></div>
+                <div class="modal-actions">
+                    <button id="shareWhatsAppBtn" class="btn-secondary">
+                        📲 Copiar invitación oficial vigente
+                    </button>
+                    <button id="doneBtn" class="btn-primary">Listo, volver</button>
+                </div>
+                <p id="copyFeedback" class="copy-feedback" role="status"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>Conecta Parques</strong> — Plataforma Municipal de Espacios Públicos y Recreación.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
